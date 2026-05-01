@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>万达OPPO体验店五一活动</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: linear-gradient(180deg, #ff4e50 0%, #fc913a 100%); color: #fff; text-align: center; min-height: 100vh; overflow-x: hidden; }
+        .container { padding: 40px 20px; }
+        .title { font-size: 28px; font-weight: bold; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .subtitle { font-size: 16px; opacity: 0.9; margin-bottom: 40px; }
+        .box { background: rgba(255,255,255,0.15); border-radius: 16px; padding: 30px 20px; margin-bottom: 30px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3); }
+        .input-group { margin-bottom: 20px; }
+        input { width: 100%; box-sizing: border-box; padding: 15px; border-radius: 50px; border: none; font-size: 16px; text-align: center; outline: none; color: #333; }
+        .btn { display: block; width: 80%; margin: 0 auto; padding: 16px; background: linear-gradient(90deg, #ffe000 0%, #ffaa00 100%); color: #d84a00; font-size: 20px; font-weight: bold; border-radius: 50px; border: none; box-shadow: 0 6px 15px rgba(255, 170, 0, 0.4); cursor: pointer; }
+        .btn:active { transform: scale(0.95); box-shadow: 0 3px 8px rgba(255, 170, 0, 0.4); }
+        .btn:disabled { background: #ccc; color: #999; box-shadow: none; }
+        .result-area { margin-top: 20px; display: none; animation: popIn 0.5s ease; }
+        .result-text { font-size: 18px; margin-bottom: 10px; }
+        .amount { font-size: 60px; font-weight: 900; color: #ffe000; text-shadow: 2px 2px 0 #d84a00; }
+        .unit { font-size: 24px; }
+        .tips { margin-top: 20px; font-size: 14px; opacity: 0.8; }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 80% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">万达OPPO体验店<br>五一狂欢盛典</div>
+        <div class="subtitle">输入手机号，金额即刻膨胀！</div>
+        
+        <div class="box">
+            <div class="input-group">
+                <input type="tel" id="phone" placeholder="请输入您的手机号" maxlength="11">
+            </div>
+            <button class="btn" id="drawBtn" onclick="startDraw()">立即膨胀</button>
+            
+            <div class="result-area" id="resultArea">
+                <div class="result-text">恭喜您！膨胀金额为</div>
+                <div class="amount"><span class="unit">￥</span><span id="resultNum">0</span></div>
+                <div class="tips">* 请凭此页面及手机号至门店核销使用</div>
+            </div>
+        </div>
+        
+        <div class="tips">
+            活动规则：<br>
+            1. 每个手机号每日限参与1次；<br>
+            2. 膨胀金额随机产生（100元-500元）；<br>
+            3. 本券为购机抵扣券，不可兑换现金。
+        </div>
+    </div>
+
+    <script>
+        function startDraw() {
+            const phone = document.getElementById('phone').value;
+            const btn = document.getElementById('drawBtn');
+            const resultArea = document.getElementById('resultArea');
+            const resultNum = document.getElementById('resultNum');
+            
+            // 简单的手机号校验
+            if (!/^1[3-9]\d{9}$/.test(phone)) {
+                alert('请输入正确的11位手机号！');
+                return;
+            }
+            
+            // 防止重复点击
+            btn.disabled = true;
+            btn.innerText = '膨胀中...';
+            
+            // 模拟网络延迟和滚动效果
+            let count = 0;
+            const timer = setInterval(() => {
+                resultArea.style.display = 'block';
+                resultNum.innerText = Math.floor(Math.random() * 101) + 100; // 先快速滚动数字
+                count++;
+                if (count > 15) {
+                    clearInterval(timer);
+                    // 最终定格在100-200
+                    const finalAmount = Math.floor(Math.random() * 101) + 100;
+                    resultNum.innerText = finalAmount;
+                    btn.innerText = '今日已参与';
+                }
+            }, 80);
+        }
+    </script>
+</body>
+</html>
